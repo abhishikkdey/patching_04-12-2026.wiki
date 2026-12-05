@@ -42,5 +42,86 @@ steps
 ##(space is not available)
 
 
+# Adding a disk in VM
+
+[oracle@localhost ~]$ df -h
+Filesystem             Size  Used Avail Use% Mounted on
+devtmpfs               1.8G     0  1.8G   0% /dev
+tmpfs                  1.8G     0  1.8G   0% /dev/shm
+tmpfs                  1.8G  9.5M  1.8G   1% /run
+tmpfs                  1.8G     0  1.8G   0% /sys/fs/cgroup
+/dev/mapper/ol00-root   50G   48G  3.0G  95% /
+/dev/sda1             1014M  250M  765M  25% /boot
+/dev/mapper/ol00-home   27G   77M   27G   1% /home
+oracle_db_softwares    327G  161G  166G  50% /media/sf_oracle_db_softwares
+tmpfs                  360M   24K  360M   1% /run/user/1000
+/dev/sr0                51M   51M     0 100% /run/media/oracle/VBox_GAs_7.2.2
+
+
+[root@localhost ~]# vgs (to view amount of free space available)
+  VG   #PV #LV #SN Attr   VSize   VFree
+  ol00   1   3   0 wz--n- <79.00g 4.00m
+
+[root@localhost ~]# vgdisplay
+  --- Volume group ---
+  VG Name               ol00
+  System ID             
+  Format                lvm2
+  Metadata Areas        1
+  Metadata Sequence No  4
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                3
+  Open LV               3
+  Max PV                0
+  Cur PV                1
+  Act PV                1
+  VG Size               <79.00 GiB
+  PE Size               4.00 MiB
+  Total PE              20223
+  Alloc PE / Size       20222 / 78.99 GiB
+  Free  PE / Size       1 / 4.00 MiB
+  VG UUID               5ie6d2-JbBr-dRlY-VbPd-XJhD-jRfX-GPBBEH
+
+
+[root@localhost ~]# pvcreate /dev/sdb
+  Physical volume "/dev/sdb" successfully created.
+[root@localhost ~]# pvs
+  PV         VG   Fmt  Attr PSize   PFree 
+  /dev/sda2  ol00 lvm2 a--  <79.00g  4.00m
+  /dev/sdb        lvm2 ---   20.00g 20.00g
+
+
+[root@localhost ~]# **vgextend ol00 /dev/sdb**
+  Volume group "ol00" successfully extended
+[root@localhost ~]# **vgs**
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  ol00   2   3   0 wz--n- 98.99g 20.00g
+
+
+'lvextend -L+20G /dev/mapper/ol00-root'
+
+
+**xfs_growfs /******
+
+
+[root@localhost ~]# df -h
+Filesystem             Size  Used Avail Use% Mounted on
+devtmpfs               1.8G     0  1.8G   0% /dev
+tmpfs                  1.8G     0  1.8G   0% /dev/shm
+tmpfs                  1.8G  9.5M  1.8G   1% /run
+tmpfs                  1.8G     0  1.8G   0% /sys/fs/cgroup
+/dev/mapper/ol00-root   70G   48G   23G  68% /
+/dev/sda1             1014M  250M  765M  25% /boot
+/dev/mapper/ol00-home   27G   77M   27G   1% /home
+oracle_db_softwares    327G  161G  166G  50% /media/sf_oracle_db_softwares
+tmpfs                  360M   24K  360M   1% /run/user/1000
+/dev/sr0                51M   51M     0 100% /run/media/oracle/VBox_GAs_7.2.2
+
+
+
+
+
 
 
