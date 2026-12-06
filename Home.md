@@ -119,6 +119,10 @@
 ```tmpfs                  360M   24K  360M   1% /run/user/1000```
 ```/dev/sr0                51M   51M     0 100% /run/media/oracle/VBox_GAs_7.2.2```
 
+apply the patch with following command
+
+/u01/app/oracle/product/19.0.0/dbhome_1/OPatch/opatch apply /u01/app/oracle/product/19.0.0/dbhome_1/33859214/33803476/33806152
+
 
 
 
